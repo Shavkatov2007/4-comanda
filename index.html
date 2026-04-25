@@ -1,0 +1,3260 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paynet Life — 7 Kunlik Chellenj</title>
+    <link rel="preconnect" href="[fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[fonts.googleapis.com](https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap)" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0A0A1F; /* Darker background for premium feel */
+            --bg-2: #151530;
+            --bg-3: #202040;
+            --surface: rgba(255, 255, 255, 0.08);
+            --surface-2: rgba(255, 255, 255, 0.12);
+            --surface-3: rgba(255, 255, 255, 0.16);
+            --border: rgba(255, 255, 255, 0.15); /* Slightly more opaque border */
+
+            --primary: #00BFFF; /* Deep sky blue */
+            --primary-light: #1E90FF;
+            --primary-lighter: #87CEFA;
+            --accent: #DA70D6; /* Orchid pink */
+            --accent-2: #BA55D3; /* Medium Orchid */
+            --accent-glow: rgba(218, 112, 214, 0.4); /* Glow for accent */
+
+            --secondary: #32CD32; /* Lime green */
+            --secondary-glow: rgba(50, 205, 50, 0.3);
+
+            --text-primary: #ffffff;
+            --text-secondary: #E0FFFF; /* Light cyan */
+            --text-muted: #8F9EAB;
+
+            --error: #FF6347; /* Tomato */
+            --warning: #FFD700; /* Gold */
+            --success: #3CB371; /* Medium Sea Green */
+
+            --shadow-xl: 0 25px 80px rgba(0,0,0,0.45);
+            --shadow-lg: 0 18px 40px rgba(0,0,0,0.3);
+            --shadow-md: 0 12px 30px rgba(0,191,255,0.18); /* Shadow matching primary color */
+            
+            --neon-blue: #00FFFF;
+            --neon-purple: #EE82EE;
+            --neon-green: #00FF7F;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(0, 191, 255, 0.2), transparent 25%),
+                radial-gradient(circle at 100% 10%, rgba(218, 112, 214, 0.18), transparent 25%),
+                linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.55; transform: scale(0.94); }
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+            50% { box-shadow: 0 0 40px var(--accent-glow), 0 0 65px rgba(0, 191, 255, 0.22); }
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        @keyframes confetti {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes backgroundNeonGlow {
+            0% { background-position: 0% 50%; box-shadow: 0 0 15px var(--neon-blue); }
+            50% { background-position: 100% 50%; box-shadow: 0 0 25px var(--neon-purple); }
+            100% { background-position: 0% 50%; box-shadow: 0 0 15px var(--neon-blue); }
+        }
+
+
+        .app-container {
+            max-width: 430px;
+            margin: 0 auto;
+            min-height: 100vh;
+            position: relative;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(0, 191, 255, 0.16), transparent 25%),
+                radial-gradient(circle at 100% 10%, rgba(218, 112, 214, 0.14), transparent 25%),
+                linear-gradient(180deg, var(--bg-2) 0%, var(--bg) 100%);
+            box-shadow: var(--shadow-xl);
+            isolation: isolate; /* To ensure z-index on children works correctly with blur */
+        }
+
+        .nav-header {
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 31, 0.75); /* Darker, slightly transparent */
+            backdrop-filter: blur(25px); /* Stronger blur */
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 13px;
+            color: #fff;
+            box-shadow: 0 12px 28px rgba(0, 191, 255, 0.32);
+        }
+
+        .logo-text {
+            font-weight: 800;
+            font-size: 18px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: backgroundNeonGlow 8s ease-in-out infinite;
+            background-size: 200% 200%;
+        }
+
+        .logo-text span {
+            color: var(--accent-2);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .nav-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+            backdrop-filter: blur(10px); /* Glassmorphism effect */
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .nav-btn:hover {
+            background: var(--surface-2);
+            color: var(--text-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,191,255,0.2);
+        }
+
+        .nav-btn.notification {
+            position: relative;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 7px;
+            right: 7px;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.45s ease;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        .auth-screen {
+            padding: 36px 20px;
+            min-height: calc(100vh - 73px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 34px;
+        }
+
+        .auth-icon {
+            width: 88px;
+            height: 88px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 28px;
+            margin: 0 auto 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 20px 50px rgba(0, 191, 255, 0.30);
+        }
+
+        .auth-icon svg {
+            width: 42px;
+            height: 42px;
+        }
+
+        .auth-title {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            letter-spacing: -0.8px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .auth-subtitle {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 320px;
+            margin: 0 auto;
+        }
+
+        .hero-pills {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+
+        .hero-pill {
+            padding: 10px 14px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .form-card {
+            padding: 20px;
+            border-radius: 24px;
+            background: rgba(255,255,255,0.05); /* Lighter background for card */
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 18px 20px;
+            padding-left: 56px;
+            background: rgba(255,255,255,0.07);
+            border: 1.5px solid var(--border);
+            border-radius: 18px;
+            color: var(--text-primary);
+            font-size: 17px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            font-family: 'Inter', monospace;
+            backdrop-filter: blur(12px);
+        }
+
+        .form-select {
+            padding-left: 18px;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: 0;
+            appearance: none;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary-lighter);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 0 0 4px rgba(135,206,250,0.15); /* Light blue glow */
+        }
+
+        .form-input.error {
+            border-color: var(--error);
+            background: rgba(255, 99, 71, 0.05);
+        }
+
+        .form-input.valid {
+            border-color: var(--accent-2);
+            background: rgba(186, 85, 211, 0.05);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .form-input:focus + .input-icon,
+        .form-input.valid + .input-icon {
+            color: var(--accent-2);
+        }
+
+        .form-input.error + .input-icon {
+            color: var(--error);
+        }
+
+        .error-message {
+            display: none;
+            color: #FFB6C1; /* Light pink */
+            font-size: 13px;
+            margin-top: 10px;
+            padding-left: 4px;
+        }
+
+        .error-message.show {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .card-brands {
+            display: flex;
+            gap: 10px;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .brand-chip {
+            padding: 9px 15px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .brand-chip.active {
+            border-color: rgba(186, 85, 211, 0.55);
+            color: #fff;
+            background: linear-gradient(135deg, rgba(0,191,255,0.24) 0%, rgba(218,112,214,0.18) 100%);
+            box-shadow: 0 10px 22px rgba(0,191,255,0.16);
+        }
+
+        .security-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            margin-top: 22px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .security-badge svg {
+            color: var(--accent-2);
+            flex-shrink: 0;
+        }
+
+        .security-badge span {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border: none;
+            border-radius: 18px;
+            color: white;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            box-shadow: 0 18px 40px rgba(0, 191, 255, 0.26);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            background-size: 200% 200%;
+            animation: backgroundNeonGlow 8s ease-in-out infinite reverse;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 50px rgba(0, 191, 255, 0.34);
+            animation: none; /* Pause glow on hover */
+            background-position: center;
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+            animation: none;
+        }
+
+        .btn-primary .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        .btn-primary.loading .spinner {
+            display: block;
+        }
+
+        .btn-primary.loading .btn-text,
+        .btn-primary.loading .btn-arrow {
+            display: none;
+        }
+
+        .dashboard-screen,
+        .challenge-screen,
+        .transaction-screen,
+        .analytics-screen,
+        .rewards-redeem-screen { /* Added rewards screen */
+            padding: 20px;
+            padding-bottom: 105px;
+        }
+
+        .welcome-banner {
+            background: linear-gradient(135deg, rgba(0,191,255,0.26) 0%, rgba(218,112,214,0.16) 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .welcome-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .welcome-badge {
+            font-size: 12px;
+            font-weight: 800;
+            padding: 8px 12px;
+            border-radius: 999px;
+            background: rgba(255,255,255,0.14);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .welcome-title {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .virtual-card {
+            width: 100%;
+            aspect-ratio: 1.586;
+            background:
+                radial-gradient(circle at top right, rgba(255,255,255,0.2) no-repeat, transparent 25%),
+                linear-gradient(135deg, #00BFFF 0%, #1E90FF 40%, #DA70D6 100%);
+            border-radius: 24px;
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 26px 60px rgba(0, 191, 255, 0.45);
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+            margin-bottom: 22px;
+            border: 1px solid rgba(255,255,255,0.18);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 5; /* Ensure cards are above some elements */
+        }
+
+        .virtual-card:hover {
+            transform: translateY(-2px) rotateX(2deg) scale(1.01);
+        }
+
+        .virtual-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, transparent 45%, rgba(255,255,255,0.08) 100%);
+            pointer-events: none;
+        }
+
+        .virtual-card::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 220px;
+            height: 220px;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .card-chip {
+            width: 52px;
+            height: 38px;
+            background: linear-gradient(135deg, #FFC107 0%, #FF8F00 100%); /* Amber color */
+            border-radius: 10px;
+            margin-bottom: 22px;
+            position: relative;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .card-chip::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 5px;
+            right: 5px;
+            height: 1px;
+            background: rgba(0,0,0,0.25);
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 5px;
+            bottom: 5px;
+            width: 1px;
+            background: rgba(0,0,0,0.25);
+        }
+
+        .card-type-badge {
+            position: absolute;
+            top: 22px;
+            right: 22px;
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 999px;
+            padding: 8px 12px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: .6px;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .card-number {
+            font-size: 22px;
+            letter-spacing: 3px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            font-family: 'Inter', monospace;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+        }
+
+        .card-details {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+        }
+
+        .card-holder-label,
+        .card-expiry-label {
+            font-size: 10px;
+            color: rgba(255,255,255,0.7);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 4px;
+        }
+
+        .card-holder-name,
+        .card-expiry-date {
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-shadow: 0 0 3px rgba(255,255,255,0.4);
+        }
+
+        .card-logo {
+            position: absolute;
+            bottom: 24px;
+            right: 24px;
+            font-size: 24px;
+            font-weight: 900;
+            color: white;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card-logo span {
+            color: var(--accent-2);
+        }
+
+        .section-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .balance-widget,
+        .challenge-progress,
+        .chart-card,
+        .heatmap-card {
+            padding: 22px;
+            margin-bottom: 22px;
+        }
+
+        .balance-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .balance-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .balance-trend {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 5px 10px;
+            background: rgba(60, 179, 113, 0.15); /* Medium Sea Green for success */
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .balance-amount {
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: -1.2px;
+            margin-bottom: 5px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .balance-amount .currency {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-left: 4px;
+        }
+
+        .balance-secondary {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .challenge-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .challenge-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        .challenge-subtitle {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .user-status-badge {
+            padding: 7px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 800;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .user-status-badge.new {
+            background: rgba(143, 158, 171, 0.2);
+            color: var(--text-muted);
+        }
+
+        .user-status-badge.active {
+            background: rgba(50, 205, 50, 0.18);
+            color: var(--secondary);
+            box-shadow: 0 0 10px rgba(50, 205, 50, 0.4);
+        }
+
+        .user-status-badge.power {
+            background: rgba(218, 112, 214, 0.18);
+            color: var(--accent-2);
+            box-shadow: 0 0 10px rgba(218, 112, 214, 0.4);
+        }
+
+        .progress-ring-container {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .progress-ring {
+            width: 102px;
+            height: 102px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .progress-ring svg {
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .progress-ring-bg {
+            fill: none;
+            stroke: rgba(255,255,255,0.08); /* Lighter bg for ring */
+            stroke-width: 8;
+        }
+
+        .progress-ring-fill {
+            fill: none;
+            stroke: url(#progressGradient);
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 283;
+            stroke-dashoffset: 283;
+            transition: stroke-dashoffset 1s ease;
+        }
+
+        .progress-ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .progress-percent {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+        }
+
+        .progress-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.7px;
+        }
+
+        .progress-stats {
+            flex: 1;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            gap: 10px;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .action-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .action-btn:hover {
+            background: var(--surface-2);
+            transform: translateY(-4px);
+            border-color: rgba(218,112,214,0.4);
+        }
+
+        .action-btn:active {
+            transform: translateY(0);
+        }
+
+        .action-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, rgba(0,191,255,0.22) 0%, rgba(218,112,214,0.14) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            color: #E0FFFF;
+        }
+        /* Specific action icon styles for better visual differentiation */
+        .action-btn:nth-child(1) .action-icon { background: linear-gradient(135deg, rgba(218,112,214,0.22) 0%, rgba(0,191,255,0.14) 100%); color: var(--accent); }
+        .action-btn:nth-child(2) .action-icon { background: linear-gradient(135deg, rgba(50,205,50,0.22) 0%, rgba(0,191,255,0.14) 100%); color: var(--secondary); }
+        .action-btn:nth-child(3) .action-icon { background: linear-gradient(135deg, rgba(0,191,255,0.22) 0%, rgba(218,112,214,0.14) 100%); color: var(--primary); }
+        .action-btn:nth-child(4) .action-icon { background: linear-gradient(135deg, rgba(218,112,214,0.22) 0%, rgba(50,205,50,0.14) 100%); color: var(--accent); }
+
+
+        .action-label {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .insight-card {
+            background: linear-gradient(135deg, rgba(0,191,255,0.16) 0%, rgba(218,112,214,0.12) 100%);
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 1px solid rgba(255,255,255,0.15);
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(16px);
+        }
+
+        .insight-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .insight-text {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .insight-highlight {
+            color: var(--accent-2);
+            font-weight: 800;
+        }
+
+        .challenge-screen-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .challenge-screen-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.6px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .challenge-screen-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .challenge-timeline {
+            position: relative;
+            padding-left: 32px;
+        }
+
+        .timeline-line {
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 24px;
+            width: 2px;
+            background: rgba(255,255,255,0.1);
+        }
+
+        .timeline-progress {
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            width: 2px;
+            background: linear-gradient(180deg, var(--neon-blue) 0%, var(--neon-purple) 100%);
+            transition: height 0.5s ease;
+        }
+
+        .challenge-task {
+            position: relative;
+            margin-bottom: 24px;
+            animation: slideUp 0.45s ease;
+        }
+
+        .challenge-task:last-child {
+            margin-bottom: 0;
+        }
+
+        .task-marker {
+            position: absolute;
+            left: -32px;
+            top: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+
+        .task-marker.completed {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-color: transparent;
+            animation: glow 2s infinite;
+        }
+
+        .task-marker.current {
+            background: var(--bg-2);
+            border-color: var(--accent-2);
+        }
+
+        .task-marker.locked {
+            background: rgba(255,255,255,0.08);
+            border-color: rgba(255,255,255,0.1);
+        }
+
+        .task-marker svg {
+            width: 14px;
+            height: 14px;
+        }
+
+        .task-card {
+            border-radius: 18px;
+            padding: 20px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            transition: all 0.3s ease;
+        }
+        .task-card.completed {
+            border-color: rgba(218, 112, 214, 0.26);
+            background: linear-gradient(135deg, rgba(0,191,255,0.14) 0%, rgba(218,112,214,0.08) 100%);
+        }
+
+        .task-card.current {
+            border-color: rgba(186, 85, 211, 0.55);
+            box-shadow: 0 0 0 1px rgba(186, 85, 211, 0.14), 0 0 32px rgba(0, 191, 255, 0.18);
+        }
+
+        .task-card.locked {
+            opacity: 0.65;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 10px;
+        }
+
+        .task-day {
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--accent-2);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .task-reward {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 10px;
+            background: rgba(255, 215, 0, 0.14); /* Gold for warning/rewards */
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--warning);
+            white-space: nowrap;
+        }
+        .task-reward img {
+            width: 14px;
+            height: 14px;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .task-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.55;
+        }
+
+        .task-status {
+            margin-top: 16px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.completed {
+            background: var(--success);
+        }
+
+        .status-indicator.current {
+            background: var(--accent-2);
+            animation: pulse 2s infinite;
+        }
+
+        .status-indicator.locked {
+            background: var(--text-muted);
+        }
+
+        .status-text {
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .status-text.completed {
+            color: var(--success);
+        }
+
+        .status-text.current {
+            color: var(--accent-2);
+        }
+
+        .status-text.locked {
+            color: var(--text-muted);
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .category-btn:hover {
+            border-color: rgba(218,112,214,0.4);
+            background: var(--surface-2);
+            transform: translateY(-3px);
+        }
+
+        .category-btn:active {
+            transform: translateY(0);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0,191,255,0.2) 0%, rgba(218,112,214,0.14) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 10px;
+            font-size: 24px;
+            color: var(--primary-lighter);
+        }
+
+        .category-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+        
+        .transaction-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .transaction-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            border-radius: 16px;
+            animation: slideUp 0.3s ease;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+
+        .tx-icon {
+            width: 46px;
+            height: 46px;
+            background: linear-gradient(135deg, rgba(0,191,255,0.2) 0%, rgba(218,112,214,0.14) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .tx-details {
+            flex: 1;
+        }
+
+        .tx-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .tx-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .tx-amount {
+            text-align: right;
+        }
+
+        .tx-value {
+            font-size: 14px;
+            font-weight: 800;
+            color: #FFB6C1; /* Light pink for debit */
+            margin-bottom: 4px;
+        }
+
+        .tx-value.credit {
+            color: var(--success);
+        }
+
+        .tx-status {
+            font-size: 11px;
+            color: var(--accent-2);
+            font-weight: 700;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 48px 20px;
+            color: var(--text-muted);
+            background: rgba(255,255,255,0.03);
+            border: 1px dashed rgba(255,255,255,0.1);
+            border-radius: 20px;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.65;
+        }
+
+        .reward-screen {
+            padding: 20px;
+            padding-bottom: 100px;
+            min-height: calc(100vh - 73px);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reward-screen.active {
+            display: flex;
+        }
+
+        .confetti-container {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            bottom: -20px;
+            animation: confetti 3s ease-out forwards;
+        }
+
+        .reward-glow {
+            position: absolute;
+            width: 320px;
+            height: 320px;
+            background: radial-gradient(circle, rgba(218,112,214,0.18) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: pulse 2.3s infinite;
+        }
+
+        .reward-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 32px;
+            animation: float 3s ease-in-out infinite;
+            z-index: 1;
+            box-shadow: 0 22px 60px rgba(0, 191, 255, 0.32);
+        }
+
+        .reward-icon svg {
+            width: 60px;
+            height: 60px;
+            color: white;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5); /* Icon subtle glow */
+        }
+
+        .reward-title {
+            font-size: 30px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            z-index: 1;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .reward-subtitle {
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin-bottom: 28px;
+            z-index: 1;
+            line-height: 1.6;
+            max-width: 320px;
+        }
+
+        .cashback-amount {
+            font-size: 58px;
+            font-weight: 900;
+            color: var(--accent-2);
+            margin-bottom: 8px;
+            z-index: 1;
+            text-shadow: 0 0 40px var(--accent-glow);
+            letter-spacing: -1.3px;
+        }
+
+        .cashback-label {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin-bottom: 36px;
+            z-index: 1;
+        }
+
+        .badge-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 42px;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .reward-badge-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 18px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            backdrop-filter: blur(20px);
+        }
+
+        .reward-badge-icon {
+            font-size: 18px;
+        }
+
+        .reward-badge-text {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .rewards-banner { /* New section for rewards redeem */
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.26) 0%, rgba(218, 112, 214, 0.16) 100%);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            padding: 18px;
+            margin-bottom: 20px;
+            text-align: center;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .rewards-coins-display {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .rewards-coins-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .rewards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .reward-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 16px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .reward-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 191, 255, 0.2);
+        }
+
+        .reward-item-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(218, 112, 214, 0.2) 0%, rgba(0, 191, 255, 0.14) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 12px;
+            color: var(--accent-2);
+        }
+
+        .reward-item-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            line-height: 1.4;
+        }
+
+        .reward-item-cost {
+            font-size: 13px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-weight: 600;
+        }
+
+        .reward-item-cost span {
+            color: var(--accent-2);
+            text-shadow: 0 0 5px rgba(218,112,214,0.5);
+        }
+
+        .reward-item button { /* Specific button for reward item */
+            margin-top: 15px;
+            width: 100%;
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--accent-2) 100%);
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,191,255,0.2);
+        }
+
+        .reward-item button:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0,191,255,0.3);
+        }
+
+        .analytics-header {
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .analytics-title {
+            font-size: 26px;
+            font-weight: 800;
+            margin-bottom: 6px;
+            letter-spacing: -0.6px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .analytics-subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .metric-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(16px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .metric-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 191, 255, 0.2);
+        }
+
+        .metric-card.large {
+            grid-column: span 2;
+        }
+
+        .metric-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            color: white;
+        }
+
+        .metric-icon.blue {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+        }
+
+        .metric-icon.purple {
+            background: linear-gradient(135deg, var(--accent-2) 0%, var(--accent) 100%);
+        }
+
+        .metric-icon.orange {
+            background: linear-gradient(135deg, var(--warning) 0%, rgba(255, 215, 0, 0.8) 100%);
+        }
+
+        .metric-value {
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 4px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .metric-value.green {
+            color: var(--success);
+            background: none;
+            -webkit-text-fill-color: var(--success);
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .metric-change {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .metric-change.positive {
+            background: rgba(60, 179, 113, 0.15); /* Medium Sea Green */
+            color: var(--success);
+        }
+
+        .metric-change.negative {
+            background: rgba(255, 99, 71, 0.15); /* Tomato */
+            color: var(--error);
+        }
+
+        .chart-card {
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--neon-blue), var(--primary-lighter));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chart-period {
+            display: flex;
+            gap: 8px;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 4px;
+            background: rgba(255,255,255,0.06);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+        }
+
+        .period-btn {
+            padding: 6px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+        }
+
+        .period-btn.active {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            box-shadow: 0 5px 12px rgba(0, 191, 255, 0.2);
+        }
+
+        .chart-area {
+            height: 180px;
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            padding: 0 4px;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(180deg, var(--primary-lighter) 0%, rgba(0, 191, 255, 0.2) 100%);
+            border-radius: 6px 6px 0 0;
+            min-height: 5px;
+            transition: height 0.5s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+            box-shadow: 0 0 10px rgba(0, 191, 255, 0.5);
+        }
+
+        .chart-bar::after {
+            content: attr(data-value);
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .chart-bar:hover::after {
+            opacity: 1;
+        }
+
+        .chart-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 12px;
+            padding: 0 4px;
+        }
+
+        .chart-label {
+            font-size: 10px;
+            color: var(--text-muted);
+            text-align: center;
+            flex: 1;
+            font-weight: 600;
+        }
+
+        .heatmap-card {
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 22px;
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+        }
+
+        .heatmap-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--neon-blue), var(--neon-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .heatmap-cell {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.08); /* Lighter base for heatmap */
+            transition: background 0.3s ease;
+        }
+
+        .heatmap-cell.level-1 {
+            background: rgba(0, 191, 255, 0.2);
+        }
+
+        .heatmap-cell.level-2 {
+            background: rgba(0, 191, 255, 0.4);
+        }
+
+        .heatmap-cell.level-3 {
+            background: rgba(0, 191, 255, 0.6);
+        }
+
+        .heatmap-cell.level-4 {
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .prediction-card {
+            background: linear-gradient(135deg, rgba(0, 191, 255, 0.16) 0%, rgba(218, 112, 214, 0.08) 100%);
+            border: 1px solid rgba(0, 191, 255, 0.2);
+            border-radius: 18px;
+            padding: 20px;
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            margin-bottom: 22px;
+            box-shadow: var(--shadow-md);
+            backdrop-filter: blur(16px);
+        }
+
+        .prediction-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: white;
+        }
+
+        .prediction-content {
+            flex: 1;
+        }
+
+        .prediction-label {
+            font-size: 12px;
+            color: var(--primary-lighter);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            margin-bottom: 4px;
+            font-weight: 700;
+        }
+
+        .prediction-text {
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.6;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 430px;
+            background: rgba(10, 10, 31, 0.88);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            border-top: 1px solid var(--border);
+            padding: 10px 18px;
+            padding-bottom: calc(10px + env(safe-area-inset-bottom));
+            display: flex;
+            justify-content: space-around;
+            z-index: 100;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 14px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-muted);
+            flex: 1;
+            max-width: 90px;
+        }
+
+        .nav-item:hover {
+            color: var(--text-secondary);
+        }
+
+        .nav-item.active {
+            color: var(--accent-2);
+        }
+
+        .nav-item.active .nav-item-icon {
+            background: linear-gradient(135deg, rgba(0,191,255,0.2) 0%, rgba(218,112,214,0.14) 100%);
+            color: var(--accent-2);
+        }
+
+        .nav-item-icon {
+            width: 44px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item-label {
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 85px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 40px);
+            max-width: 380px;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: rgba(21, 21, 48, 0.95);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+            transform: translateY(-15px);
+            opacity: 0;
+            transition: all 0.28s ease;
+            pointer-events: auto;
+            backdrop-filter: blur(20px);
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .toast-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .toast-icon.success {
+            background: rgba(60, 179, 113, 0.2);
+            color: var(--success);
+        }
+
+        .toast-icon.error {
+            background: rgba(255, 99, 71, 0.2);
+            color: var(--error);
+        }
+
+        .toast-content {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .toast-message {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+        
+        /* Specific coin icon size for rewards header */
+        .rewards-coins-display svg {
+             width: 24px;
+             height: 24px;
+             fill: currentColor; /* Use current text color */
+             vertical-align: middle;
+             margin-right: 5px;
+        }
+        
+        @media (max-width: 430px) {
+            .balance-amount {
+                font-size: 34px;
+            }
+
+            .card-number {
+                font-size: 18px;
+            }
+
+            .cashback-amount {
+                font-size: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation Header -->
+        <header class="nav-header">
+            <div class="logo">
+                <div class="logo-icon">PN</div>
+                <div class="logo-text">Paynet<span>Life</span></div>
+            </div>
+            <div class="nav-actions">
+                <button class="nav-btn notification">
+                    <div class="notification-badge"></div>
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                </button>
+                <button class="nav-btn">
+                    <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l-.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Toast Container -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- Auth Screen -->
+        <section class="screen auth-screen active" id="authScreen">
+            <div class="auth-header">
+                <div class="auth-icon">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                        <line x1="1" y1="10" x2="23" y2="10"></line>
+                    </svg>
+                </div>
+                <h1 class="auth-title">Kartangizni ulang</h1>
+                <p class="auth-subtitle">Paynet Life bilan moliyaviy sarguzashtlaringizni boshlang. Chellenjlarni bajaring va mukofotlar yutib oling!</p>
+                <div class="hero-pills">
+                    <span class="hero-pill">Tez & Oson</span>
+                    <span class="hero-pill">100% Xavfsiz</span>
+                    <span class="hero-pill">Keshbek & Tanga</span>
+                </div>
+            </div>
+
+            <div class="form-card">
+                <div class="form-group">
+                    <label class="form-label" for="cardInput">Karta raqami</label>
+                    <div class="input-wrapper">
+                        <input type="text" class="form-input" id="cardInput" placeholder="0000 0000 0000 0000" maxlength="19">
+                        <svg class="input-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </div>
+                    <p class="error-message" id="cardError">Noto'g'ri karta raqami. Iltimos, qayta tekshiring.</p>
+                    <div class="card-brands">
+                        <span class="brand-chip" id="brand4916">
+                            <span>4916</span> Paynet Karta
+                        </span>
+                        <span class="brand-chip" id="brand9860">
+                            <span>9860</span> UZCARD
+                        </span>
+                        <span class="brand-chip" id="brand8600">
+                            <span>8600</span> HUMO
+                        </span>
+                    </div>
+                </div>
+
+                <div class="security-badge">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                        <polyline points="9 12 12 15 22 5"></polyline>
+                    </svg>
+                    <span>Ma'lumotlaringiz bank darajasidagi xavfsizlik bilan himoyalangan.</span>
+                </div>
+
+                <button class="btn-primary" id="linkCardBtn" disabled>
+                    <span class="spinner"></span>
+                    <span class="btn-text">Kartani ulash</span>
+                    <svg class="btn-arrow" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                        <polyline points="12 5 19 12 12 19"></polyline>
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Dashboard Screen -->
+        <section class="screen dashboard-screen" id="dashboardScreen">
+            <div class="welcome-banner">
+                <div class="welcome-top">
+                    <!-- Dinamik ravishda o'zgaradigan daraja nomi -->
+                    <div class="welcome-badge" id="userLevelBadge">Yangi Mehmon 😄</div>
+                    <button class="nav-btn">
+                        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                    </button>
+                </div>
+                <h1 class="welcome-title">Salom, Aziz!</h1>
+                <p class="welcome-subtitle">Paynet Life bilan moliyaviy sarguzashtlaringizni davom ettiring.</p>
+            </div>
+
+            <!-- Virtual Card -->
+            <div class="virtual-card">
+                <div class="card-chip"></div>
+                <span class="card-type-badge" id="displayCardType">UZCARD</span>
+                <div class="card-number" id="displayCardNumber">0000 •••• •••• 0000</div>
+                <div class="card-details">
+                    <div>
+                        <div class="card-holder-label">Karta egasi</div>
+                        <div class="card-holder-name">AZIZ KARIMOV</div>
+                    </div>
+                    <div>
+                        <div class="card-expiry-label">Amal qilish</div>
+                        <div class="card-expiry-date">09/27</div>
+                    </div>
+                </div>
+                <div class="card-logo">Paynet<span>Life</span></div>
+            </div>
+
+            <!-- Balance Widget -->
+            <div class="section-card balance-widget">
+                <div class="balance-header">
+                    <span class="balance-label">Joriy balans</span>
+                    <div class="balance-trend">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                            <polyline points="17 6 23 6 23 12"></polyline>
+                        </svg>
+                        +12.5%
+                    </div>
+                </div>
+                <div class="balance-amount">
+                    <span id="balanceValue">2,450,000</span>
+                    <span class="currency">UZS</span>
+                </div>
+                <div class="balance-secondary">≈ $195.00 USD</div>
+            </div>
+
+            <!-- Paynet Coin & Daraja Progess -->
+            <div class="section-card challenge-progress">
+                <div class="challenge-header">
+                    <div>
+                        <h3 class="challenge-title">Paynet Daraja Progess</h3>
+                        <p class="challenge-subtitle" id="nextLevelInfo">Keyingi daraja: Pulni Tushunayotgan Odam 💸</p>
+                    </div>
+                    <span class="user-status-badge active" id="currentLevelBadge">Yangi Mehmon 😄</span>
+                </div>
+                <div class="progress-ring-container">
+                    <div class="progress-ring">
+                        <svg viewBox="0 0 100 100">
+                            <defs>
+                                <linearGradient id="progressGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" style="stop-color:var(--primary-lighter)"/>
+                                    <stop offset="100%" style="stop-color:var(--accent)"/>
+                                </linearGradient>
+                            </defs>
+                            <circle class="progress-ring-bg" cx="50" cy="50" r="45"/>
+                            <circle class="progress-ring-fill" cx="50" cy="50" r="45" id="progressRing"/>
+                        </svg>
+                        <div class="progress-ring-text">
+                            <div class="progress-percent" id="levelProgressPercent">0%</div>
+                            <div class="progress-label">keyingi darajagacha</div>
+                        </div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Jami Paynet Coin</span>
+                            <span class="stat-value" style="color: var(--warning);" id="totalPaynetCoinsDisplay">12,450</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">To'plangan keshbek</span>
+                            <span class="stat-value" style="color: var(--success)" id="earnedCashback">5,000 UZS</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Jami tranzaksiyalar</span>
+                            <span class="stat-value" id="totalDashboardTransactions">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <div class="action-btn" onclick="showScreen('rewardsRedeemScreen')">
+                    <div class="action-icon">
+                        <img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon" style="width: 22px; height: 22px;">
+                    </div>
+                    <span class="action-label">Mukofotlar</span>
+                </div>
+                <div class="action-btn" onclick="showScreen('transactionScreen')">
+                    <div class="action-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </div>
+                    <span class="action-label">To'lash</span>
+                </div>
+                <div class="action-btn">
+                    <div class="action-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <line x1="12" y1="1" x2="12" y2="23"></line>
+                            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                        </svg>
+                    </div>
+                    <span class="action-label">O'tkazma</span>
+                </div>
+                <div class="action-btn" onclick="showScreen('challengeScreen')">
+                    <div class="action-icon">
+                        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                        </svg>
+                    </div>
+                    <span class="action-label">Aksiya</span>
+                </div>
+            </div>
+
+            <!-- Insight Card -->
+            <div class="insight-card">
+                <div class="insight-icon">
+                    <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                </div>
+                <div class="insight-content">
+                    <p class="insight-text">Siz o'rtacha foydalanuvchidan <span class="insight-highlight">60% faolroq</span>siz. Davom eting!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Challenge Screen -->
+        <section class="screen challenge-screen" id="challengeScreen">
+            <div class="challenge-screen-header">
+                <h1 class="challenge-screen-title">Paynet Life Chellenjlari</h1>
+                <p class="challenge-screen-subtitle">Har bir vazifani bajaring, Paynet Coin va keshbeklarga ega bo'ling!</p>
+            </div>
+
+            <div class="challenge-timeline">
+                <div class="timeline-line"></div>
+                <div class="timeline-progress" id="timelineProgress" style="height: 0%"></div>
+
+                <!-- Day 1: Birinchi to'lov -->
+                <div class="challenge-task" data-task-id="0">
+                    <div class="task-marker locked" id="taskMarker-0">
+                        <svg width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                    </div>
+                    <div class="section-card task-card locked" id="taskCard-0">
+                        <div class="task-header">
+                            <span class="task-day">1 &ndash; Yangi Mehmon</span>
+                            <span class="task-reward">
+                                <img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon">
+                                +250
+                            </span>
+                        </div>
+                        <h4 class="task-title">Birinchi to'lovni amalga oshir.</h4>
+                        <p class="task-description">Ilovadan foydalanib istalgan to'lovni qiling.</p>
+                        <div class="task-status">
+                            <div class="status-indicator locked"></div>
+                            <span class="status-text locked">Kutmoqda...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 2: Kommunal to'lov -->
+                <div class="challenge-task" data-task-id="1">
+                    <div class="task-marker locked" id="taskMarker-1">
+                        <svg width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                    </div>
+                    <div class="section-card task-card locked" id="taskCard-1">
+                        <div class="task-header">
+                            <span class="task-day">2 &ndash; Pulni Tushunayotgan Odam</span>
+                            <span class="task-reward">
+                                <img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon">
+                                +500
+                            </span>
+                        </div>
+                        <h4 class="task-title">Kommunal to'lovni qiling.</h4>
+                        <p class="task-description">Elektr, gaz yoki suv uchun to'lov.</p>
+                        <div class="task-status">
+                            <div class="status-indicator locked"></div>
+                            <span class="status-text locked">Kutmoqda...</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Day 3: Do'st taklif qilish -->
+                <div class="challenge-task" data-task-id="2">
+                    <div class="task-marker locked" id="taskMarker-2">
+                        <svg width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                    </div>
+                    <div class="section-card task-card locked" id="taskCard-2">
+                        <div class="task-header">
+                            <span class="task-day">3 &ndash; To‘lov Ustasi</span>
+                            <span class="task-reward">
+                                <img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon">
+                                +1,000
+                            </span>
+                        </div>
+                        <h4 class="task-title">1 ta do'stingizni Paynet Life'ga taklif qiling.</h4>
+                        <p class="task-description">Do'stingiz ham karta ulasa, bonusga ega bo'ling.</p>
+                        <div class="task-status">
+                            <div class="status-indicator locked"></div>
+                            <span class="status-text locked">Kutmoqda...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 4: Oylik aylanma -->
+                <div class="challenge-task" data-task-id="3">
+                    <div class="task-marker locked" id="taskMarker-3">
+                        <svg width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                    </div>
+                    <div class="section-card task-card locked" id="taskCard-3">
+                        <div class="task-header">
+                            <span class="task-day">4 &ndash; Shahar Energiya Generatori</span>
+                            <span class="task-reward">
+                                <img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon">
+                                +2,000
+                            </span>
+                        </div>
+                        <h4 class="task-title">Oylik aylanmangiz 1,000,000 UZS dan oshsin.</h4>
+                        <p class="task-description">Paynet orqali 1,000,000 UZS dan ortiq to'lov qiling.</p>
+                        <div class="task-status">
+                            <div class="status-indicator locked"></div>
+                            <span class="status-text locked">Kutmoqda...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Day 5: Har xil kategoriya to'lovlari -->
+                <div class="challenge-task" data-task-id="4">
+                    <div class="task-marker locked" id="taskMarker-4">
+                        <svg width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                        </svg>
+                    </div>
+                    <div class="section-card task-card locked" id="taskCard-4">
+                        <div class="task-header">
+                            <span class="task-day">5 &ndash; Paynet Afsonasi</span>
+                            <span class="task-reward">
+                                <img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon">
+                                +5,000
+                            </span>
+                        </div>
+                        <h4 class="task-title">Kamida 5 turdagi xizmatlarga to'lov qiling.</h4>
+                        <p class="task-description">Masalan: Market, Transport, Kommunal, Onlayn, Ta'lim.</p>
+                        <div class="task-status">
+                            <div class="status-indicator locked"></div>
+                            <span class="status-text locked">Kutmoqda...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Transaction Screen -->
+        <section class="screen transaction-screen" id="transactionScreen">
+            <h2 class="section-title">Kategoriya tanlang</h2>
+            <div class="category-grid">
+                <div class="category-btn" onclick="makeTransaction('market', 45000)">
+                    <div class="category-icon">🛒</div>
+                    <span class="category-name">Market</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('utility', 150000)">
+                    <div class="category-icon">💡</div>
+                    <span class="category-name">Kommunal</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('mobile', 25000)">
+                    <div class="category-icon">📱</div>
+                    <span class="category-name">Mobil Aloqa</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('internet', 75000)">
+                    <div class="category-icon">📡</div>
+                    <span class="category-name">Internet</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('transport', 5000)">
+                    <div class="category-icon">🚌</div>
+                    <span class="category-name">Transport</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('online', 89000)">
+                    <div class="category-icon">🌐</div>
+                    <span class="category-name">Onlayn</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('fuel', 100000)">
+                    <div class="category-icon">⛽</div>
+                    <span class="category-name">Yoqilg'i</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('cafe', 35000)">
+                    <div class="category-icon">☕</div>
+                    <span class="category-name">Kafe</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('education', 200000)">
+                    <div class="category-icon">🎓</div>
+                    <span class="category-name">Ta'lim</span>
+                </div>
+                <div class="category-btn" onclick="makeTransaction('other', 25000)">
+                    <div class="category-icon">📦</div>
+                    <span class="category-name">Boshqa</span>
+                </div>
+            </div>
+
+            <h2 class="section-title">So'nggi tranzaksiyalar</h2>
+            <div class="transaction-list" id="transactionList">
+                <div class="empty-state" id="emptyState">
+                    <div class="empty-icon">📋</div>
+                    <p>Hozircha tranzaksiyalar yo'q</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rewards Redeem Screen -->
+        <section class="screen rewards-redeem-screen" id="rewardsRedeemScreen">
+            <h2 class="section-title">Mukofotlaringizni oling</h2>
+            <div class="rewards-banner">
+                <div class="rewards-coins-display" id="totalCoinsDisplay">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" style="vertical-align: middle; margin-right: 5px;"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                    <span id="totalPaynetCoins">0</span> Paynet Coin
+                </div>
+                <div class="rewards-coins-label">Sizdagi tangalar miqdori</div>
+            </div>
+
+            <div class="rewards-grid">
+                <div class="reward-item">
+                    <div class="reward-item-icon">📚</div>
+                    <div class="reward-item-title">Ibrat Academy</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>10,000</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">1 yillik obuna</p>
+                    <button>Sotib olish</button>
+                </div>
+                <div class="reward-item">
+                    <div class="reward-item-icon">📖</div>
+                    <div class="reward-item-title">Mutolaa ilovasi</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>5,000</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">3 oylik obuna</p>
+                    <button>Sotib olish</button>
+                </div>
+                <div class="reward-item">
+                    <div class="reward-item-icon">🎓</div>
+                    <div class="reward-item-title">Najot Ta'lim Chegirma</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>8,000</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">20% chegirma</p>
+                    <button>Sotib olish</button>
+                </div>
+                <div class="reward-item">
+                    <div class="reward-item-icon">🎬</div>
+                    <div class="reward-item-title">Netflix Premium</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>7,500</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">1 oylik obuna</p>
+                    <button>Sotib olish</button>
+                </div>
+                 <div class="reward-item">
+                    <div class="reward-item-icon">🏋️</div>
+                    <div class="reward-item-title">Fitnes Zal Obunasi</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>12,000</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">1 oylik obuna</p>
+                    <button>Sotib olish</button>
+                </div>
+                 <div class="reward-item">
+                    <div class="reward-item-icon">🎟️</div>
+                    <div class="reward-item-title">Kinoteatr Bileti</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>6,000</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">1 kishilik VIP bilet</p>
+                    <button>Sotib olish</button>
+                </div>
+                 <div class="reward-item">
+                    <div class="reward-item-icon">📶</div>
+                    <div class="reward-item-title">Mobil Trafik</div>
+                    <div class="reward-item-cost">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"></path></svg>
+                        <span>2,000</span>
+                    </div>
+                    <p class="text-secondary" style="font-size: 11px; margin-top: 5px;">5 GB trafik</p>
+                    <button>Sotib olish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reward Screen -->
+        <section class="screen reward-screen" id="rewardScreen">
+            <div class="confetti-container" id="confettiContainer"></div>
+            <div class="reward-glow"></div>
+
+            <div class="reward-icon">
+                <svg width="24" height="24" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+            </div>
+
+            <h1 class="reward-title">Tabriklaymiz! 🎉</h1>
+            <p class="reward-subtitle">Siz barcha chellenjlarni muvaffaqiyatli bajardingiz va maksimal keshbekka ega bo'ldingiz!</p>
+
+            <div class="cashback-amount" id="totalCashback">25,000</div>
+            <div class="cashback-label">so'm keshbek va ko'p Paynet Coinlar olindi!</div>
+
+            <div class="badge-container">
+                <div class="reward-badge-item">
+                    <span class="reward-badge-icon">⭐</span>
+                    <span class="reward-badge-text">Faol foydalanuvchi</span>
+                </div>
+                <div class="reward-badge-item">
+                    <span class="reward-badge-icon">🏆</span>
+                    <span class="reward-badge-text">Moliyaviy odat</span>
+                </div>
+            </div>
+
+            <button class="btn-primary" onclick="showScreen('dashboardScreen')" style="max-width: 300px;">
+                <span class="btn-text">Davom etish</span>
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Analytics Screen -->
+        <section class="screen analytics-screen" id="analyticsScreen">
+            <div class="analytics-header">
+                <h1 class="analytics-title">Analitika</h1>
+                <p class="analytics-subtitle">Sizning moliyaviy faolligingiz</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon">
+                        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                        </svg>
+                    </div>
+                    <div class="metric-value green" id="activationRate">78%</div>
+                    <div class="metric-label">Faollashtirish darajasi</div>
+                    <div class="metric-change positive">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        +23%
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon blue">
+                        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect>
+                            <line x1="1" y1="10" x2="23" y2="10"></line>
+                        </svg>
+                    </div>
+                    <div class="metric-value" id="totalTransactionsDisplay">0</div>
+                    <div class="metric-label">Jami tranzaksiyalar</div>
+                    <div class="metric-change positive">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        +0
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon purple">
+                        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                    </div>
+                    <div class="metric-value">89%</div>
+                    <div class="metric-label">Foydalanuvchi saqlash</div>
+                    <div class="metric-change positive">
+                        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <polyline points="18 15 12 9 6 15"></polyline>
+                        </svg>
+                        +15%
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon orange">
+                        <svg width="20" height="20" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <div class="metric-value">0</div>
+                    <div class="metric-label">O'rtacha kunlik to'lov</div>
+                </div>
+            </div>
+
+            <!-- Activity Chart -->
+            <div class="section-card chart-card">
+                <div class="chart-header">
+                    <h3 class="chart-title">Tranzaksiya faolligi</h3>
+                    <div class="chart-period">
+                        <button class="period-btn active">7 kun</button>
+                        <button class="period-btn">30 kun</button>
+                    </div>
+                </div>
+                <div class="chart-area" id="chartArea">
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                    <div class="chart-bar" style="height: 0%" data-value="0 ta"></div>
+                </div>
+                <div class="chart-labels">
+                    <span class="chart-label">Dush</span>
+                    <span class="chart-label">Sesh</span>
+                    <span class="chart-label">Chor</span>
+                    <span class="chart-label">Pay</span>
+                    <span class="chart-label">Jum</span>
+                    <span class="chart-label">Shan</span>
+                    <span class="chart-label">Yak</span>
+                </div>
+            </div>
+
+            <!-- Heatmap -->
+            <div class="section-card heatmap-card">
+                <h3 class="heatmap-title">Faollik xaritasi</h3>
+                <div class="heatmap-grid" id="heatmapGrid">
+                    <!-- Heatmap cells will be generated by JS -->
+                </div>
+            </div>
+
+            <!-- Prediction Card -->
+            <div class="prediction-card">
+                <div class="prediction-icon">
+                    <svg width="28" height="28" fill="none" stroke="white" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>
+                </div>
+                <div class="prediction-content">
+                    <div class="prediction-label">AI Bashorat</div>
+                    <p class="prediction-text">Tranzaksiya aktivligingiz oshdi! Keyingi oyda <strong>ko’proq Paynet Coin</strong> kutmoqda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="showScreen('dashboardScreen')" id="navHome">
+                <div class="nav-item-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Asosiy</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('challengeScreen')" id="navChallenge">
+                <div class="nav-item-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Aksiya</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('rewardsRedeemScreen')" id="navRewards">
+                 <div class="nav-item-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="0" style="vertical-align: middle;">
+                         <path d="M12 2c-5.523 0-10 4.477-10 10s4.477 10 10 10 10-4.477 10-10-4.477-10-10-10zm0 18c-4.411 0-8-3.589-8-8s3.589-8 8-8 8 3.589 8 8-3.589 8-8 8zm-.5-5h1c.828 0 1.5-.672 1.5-1.5s-.672-1.5-1.5-1.5h-1c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5zm.5 2c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5zM12 7c-1.933 0-3.5 1.567-3.5 3.5s1.567 3.5 3.5 3.5 3.5-1.567 3.5-3.5-1.567-3.5-3.5-3.5z"/>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Mukofotlar</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('analyticsScreen')" id="navAnalytics">
+                <div class="nav-item-icon">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                    </svg>
+                </div>
+                <span class="nav-item-label">Analitika</span>
+            </div>
+        </nav>
+    </div>
+
+    <script>
+        const state = {
+            balance: 2450000,
+            paynetCoins: 0,
+            totalCashbackEarned: 0,
+            currentLevel: 0, // 0: Yangi Mehmon, 1: Pulni Tushunayotgan Odam, etc.
+            levelProgress: 0, // Current progress towards next level
+            levelThresholds: [ // Minimum transactions/monthly turnover for each level
+                { name: 'Yangi Mehmon 😄', minTransactions: 0, monthlyTurnover: 0 },
+                { name: 'Pulni Tushunayotgan Odam 💸', minTransactions: 1, monthlyTurnover: 50000 },
+                { name: 'To‘lov Ustasi 😎', minTransactions: 5, monthlyTurnover: 250000 },
+                { name: 'Shahar Energiya Generatori ⚡', minTransactions: 15, monthlyTurnover: 1000000 },
+                { name: 'Paynet Afsonasi 👑', minTransactions: 30, monthlyTurnover: 5000000 }
+            ],
+            tasks: [
+                { id: 0, title: 'Birinchi to\'lovni amalga oshir.', description: 'Ilovadan foydalanib istalgan to\'lovni qiling.', rewardCoins: 250, completed: false, conditions: { minTransactions: 1 } },
+                { id: 1, title: 'Kommunal to\'lovni qiling.', description: 'Elektr, gaz yoki suv uchun to\'lov.', rewardCoins: 500, completed: false, conditions: { specificCategory: 'utility' } },
+                { id: 2, title: '1 ta do\'stingizni Paynet Life\'ga taklif qiling.', description: 'Do\'stingiz ham karta ulasa, bonusga ega bo\'ling.', rewardCoins: 1000, completed: false, conditions: { referredFriends: 1 } },
+                { id: 3, title: 'Oylik aylanmangiz 1,000,000 UZS dan oshsin.', description: 'Paynet orqali 1,000,000 UZS dan ortiq to\'lov qiling.', rewardCoins: 2000, completed: false, conditions: { monthlyTurnover: 1000000 } },
+                { id: 4, title: 'Kamida 5 turdagi xizmatlarga to\'lov qiling.', description: 'Masalan: Market, Transport, Kommunal, Onlayn, Ta\'lim.', rewardCoins: 5000, completed: false, conditions: { distinctCategories: 5 } }
+            ],
+            transactions: [],
+            linkedCard: null,
+            cardType: ''
+        };
+
+        const PAYNET_COIN_EXCHANGE_RATE = 1000; // 1000 UZS = 1 Paynet Coin
+        
+        // --- DOM elements ---
+        const cardInput = document.getElementById('cardInput');
+        const cardError = document.getElementById('cardError');
+        const linkCardBtn = document.getElementById('linkCardBtn');
+        const displayCardNumber = document.getElementById('displayCardNumber');
+        const displayCardType = document.getElementById('displayCardType');
+        const balanceValue = document.getElementById('balanceValue');
+        const totalPaynetCoinsDisplay = document.getElementById('totalPaynetCoinsDisplay'); // Dashboard
+        const earnedCashbackEl = document.getElementById('earnedCashback');
+        const levelProgressPercentEl = document.getElementById('levelProgressPercent');
+        const progressRing = document.getElementById('progressRing');
+        const timelineProgress = document.getElementById('timelineProgress');
+        const userLevelBadge = document.getElementById('userLevelBadge'); // Dashboard badge
+        const currentLevelBadge = document.getElementById('currentLevelBadge'); // Challenge screen badge
+        const nextLevelInfo = document.getElementById('nextLevelInfo');
+        const transactionList = document.getElementById('transactionList');
+        const emptyState = document.getElementById('emptyState');
+        const totalDashboardTransactions = document.getElementById('totalDashboardTransactions');
+        const totalCashbackRewardScreen = document.getElementById('totalCashback');
+        const confettiContainer = document.getElementById('confettiContainer');
+        const toastContainer = document.getElementById('toastContainer');
+        const totalPaynetCoinsRedeem = document.getElementById('totalPaynetCoins'); // Rewards Redeem screen
+        const chartArea = document.getElementById('chartArea');
+        const heatmapGrid = document.getElementById('heatmapGrid');
+        const analyticsTotalTransactionsDisplay = document.getElementById('totalTransactionsDisplay');
+        const analyticsAvgDailyPaymentsDisplay = document.querySelector('#analyticsScreen .metric-card:last-of-type .metric-value');
+
+
+        // --- Card Prefixes for validation ---
+        const cardPrefixes = {
+            '4916': 'Paynet Karta',
+            '9860': 'UZCARD',
+            '8600': 'HUMO'
+        };
+
+        // --- Utility Functions ---
+        function formatNumber(num) {
+            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+        }
+
+        function animateNumber(element, target, duration = 500) {
+            const start = parseInt(element.textContent.replace(/[^\d]/g, '')) || 0;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(start + (target - start) * easeOut);
+                element.textContent = formatNumber(current);
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+            requestAnimationFrame(update);
+        }
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            const navMap = {
+                'dashboardScreen': 'navHome',
+                'challengeScreen': 'navChallenge',
+                'rewardsRedeemScreen': 'navRewards',
+                'transactionScreen': 'navTransaction',
+                'analyticsScreen': 'navAnalytics'
+            };
+
+            if (navMap[screenId]) {
+                document.getElementById(navMap[screenId]).classList.add('active');
+                document.querySelector('.bottom-nav').style.display = 'flex';
+            } else {
+                document.querySelector('.bottom-nav').style.display = 'none';
+            }
+        }
+
+        function showToast(type, title, message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.innerHTML = `
+                <div class="toast-icon ${type}">
+                    ${type === 'success' ? 
+                        '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>' :
+                        '<svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
+                    }
+                </div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+            `;
+            toastContainer.prepend(toast); // Prepend to show new toasts on top
+            setTimeout(() => toast.classList.add('show'), 100);
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function createConfetti() {
+            const colors = ['var(--neon-blue)', 'var(--neon-purple)', 'var(--neon-green)', 'var(--warning)', 'var(--accent)'];
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 2 + 's';
+                confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                confettiContainer.appendChild(confetti);
+            }
+            setTimeout(() => { confettiContainer.innerHTML = ''; }, 4000);
+        }
+
+        // --- Card Input & Linking ---
+        cardInput.addEventListener('input', function(e) {
+            let value = e.target.value.replace(/\D/g, ''); // Remove non-digits
+            let formatted = '';
+            for (let i = 0; i < value.length && i < 16; i++) {
+                if (i > 0 && i % 4 === 0) formatted += ' ';
+                formatted += value[i];
+            }
+            e.target.value = formatted;
+
+            const prefix = value.substring(0, 4);
+            document.querySelectorAll('.brand-chip').forEach(chip => {
+                chip.classList.remove('active');
+            });
+            if (prefix.length === 4) {
+                const brandChip = document.getElementById('brand' + prefix);
+                if (brandChip) brandChip.classList.add('active');
+            }
+
+            const isValidPrefix = Object.keys(cardPrefixes).some(p => value.startsWith(p));
+            const isComplete = value.length === 16;
+            
+            if (value.length >= 4 && !isValidPrefix) {
+                cardInput.classList.add('error');
+                cardInput.classList.remove('valid');
+                cardError.classList.add('show');
+                linkCardBtn.disabled = true;
+            } else if (isComplete && isValidPrefix) {
+                cardInput.classList.remove('error');
+                cardInput.classList.add('valid');
+                cardError.classList.remove('show');
+                linkCardBtn.disabled = false;
+            } else {
+                cardInput.classList.remove('error', 'valid');
+                cardError.classList.remove('show');
+                linkCardBtn.disabled = true;
+            }
+        });
+
+        linkCardBtn.addEventListener('click', function() {
+            const cardNumber = cardInput.value.replace(/\s/g, '');
+            const cardPrefix = cardNumber.substring(0, 4);
+
+            if (!cardPrefixes[cardPrefix]) {
+                showToast('error', 'Xatolik', 'Noto\'g\'ri karta prefiksi.');
+                return;
+            }
+            
+            linkCardBtn.classList.add('loading');
+            linkCardBtn.disabled = true;
+
+            setTimeout(() => {
+                state.linkedCard = cardNumber;
+                state.cardType = cardPrefixes[cardPrefix];
+                const maskedNumber = cardNumber.substring(0, 4) + ' •••• •••• ' + cardNumber.substring(12);
+                displayCardNumber.textContent = maskedNumber;
+                displayCardType.textContent = state.cardType;
+                
+                showToast('success', 'Karta ulandi', `Sizning (${state.cardType}) kartangiz muvaffaqiyatli ulashdingiz!`);
+                showScreen('dashboardScreen');
+                
+                linkCardBtn.classList.remove('loading');
+                updateAllUI(); // Call a single update function for all relevant sections
+            }, 1800);
+        });
+
+        // --- Transaction Management ---
+        const categoryNames = {
+            'market': 'Market xaridi',
+            'utility': 'Kommunal to\'lov',
+            'mobile': 'Mobil aloqa',
+            'internet': 'Internet to\'lovi',
+            'transport': 'Transport to\'lovi',
+            'online': 'Onlayn xarid',
+            'fuel': 'Yoqilg\'i',
+            'cafe': 'Kafe va restoran',
+            'education': 'Ta\'lim to\'lovi',
+            'other': 'Boshqa to\'lov'
+        };
+        const categoryIcons = {
+            'market': '🛒', 'utility': '💡', 'mobile': '📱', 'internet': '📡',
+            'transport': '🚌', 'online': '🌐', 'fuel': '⛽', 'cafe': '☕',
+            'education': '🎓', 'other': '📦'
+        };
+
+        function makeTransaction(category, amount) {
+            if (!state.linkedCard) {
+                showToast('error', 'Karta ulanmagan', 'Avval kartangizni ulashingiz kerak.');
+                showScreen('authScreen');
+                return;
+            }
+
+            if (state.balance < amount) {
+                showToast('error', 'Balans yetarli emas', 'Hisobingizda mablag\' yetarli emas.');
+                return;
+            }
+
+            state.balance -= amount;
+            const coinsEarned = Math.floor(amount / PAYNET_COIN_EXCHANGE_RATE);
+            state.paynetCoins += coinsEarned;
+
+            const tx = {
+                id: Date.now(),
+                category: category,
+                amount: amount,
+                type: 'debit',
+                coinsEarned: coinsEarned,
+                date: new Date().toLocaleDateString('uz-UZ', { day: 'numeric', month: 'short' }),
+                time: new Date().toLocaleTimeString('uz-UZ', { hour: '2-digit', minute: '2-digit' })
+            };
+            state.transactions.unshift(tx); // Add to the beginning
+
+            showToast('success', `${categoryNames[category]}`, `-${formatNumber(amount)} UZS & +${coinsEarned} Paynet Coin!`);
+            updateAllUI();
+        }
+
+        function renderTransactions() {
+            transactionList.innerHTML = '';
+            if (state.transactions.length === 0) {
+                emptyState.style.display = 'block';
+                return;
+            }
+            emptyState.style.display = 'none';
+            
+            state.transactions.forEach(tx => {
+                const item = document.createElement('div');
+                item.className = 'transaction-item';
+                item.innerHTML = `
+                    <div class="tx-icon">${categoryIcons[tx.category]}</div>
+                    <div class="tx-details">
+                        <div class="tx-title">${categoryNames[tx.category]}</div>
+                        <div class="tx-meta">${tx.date} • ${tx.time}</div>
+                    </div>
+                    <div class="tx-amount">
+                        <div class="tx-value">-${formatNumber(tx.amount)} UZS</div>
+                        <div class="tx-status"><img src="[assets.website-files.com](https://assets.website-files.com/60459588b394017f2e146ee1/6045a76985d2634e79da152a_coin-removebg-preview.png)" alt="coin icon" style="width:14px; height: 14px; vertical-align: middle;"> +${tx.coinsEarned}</div>
+                    </div>
+                `;
+                transactionList.appendChild(item);
+            });
+        }
+
+        // --- Challenge and Leveling Logic ---
+        function calculateMonthlyTurnover() {
+            const oneMonthAgo = new Date();
+            oneMonthAgo.setMonth(oneMonthAgo.getMonth() - 1);
+            return state.transactions.reduce((sum, tx) => {
+                const txDate = new Date(tx.date); // Need to parse date correctly
+                return txDate >= oneMonthAgo ? sum + tx.amount : sum;
+            }, 0);
+        }
+
+        function updateLevel() {
+            const currentTurnover = calculateMonthlyTurnover();
+            const currentTransactions = state.transactions.length;
+            
+            let newLevel = state.currentLevel;
+            for (let i = state.levelThresholds.length - 1; i >= 0; i--) {
+                if (currentTransactions >= state.levelThresholds[i].minTransactions &&
+                    currentTurnover >= state.levelThresholds[i].monthlyTurnover) {
+                    newLevel = i;
+                    break;
+                }
+            }
+
+            if (newLevel > state.currentLevel) {
+                showToast('success', 'Daraja oshdi! 🚀', `Tabriklaymiz, siz ${state.levelThresholds[newLevel].name} darajasiga erishdingiz!`);
+            }
+            state.currentLevel = newLevel;
+
+            // Update Level Progress
+            let currentLevelThreshold = state.levelThresholds[state.currentLevel];
+            let nextLevelThreshold = state.levelThresholds[state.currentLevel + 1];
+
+            if (nextLevelThreshold) {
+                nextLevelInfo.textContent = `Keyingi daraja: ${nextLevelThreshold.name}`;
+                const transactionsNeeded = nextLevelThreshold.minTransactions - currentLevelThreshold.minTransactions;
+                const turnoverNeeded = nextLevelThreshold.monthlyTurnover - currentLevelThreshold.monthlyTurnover;
+                
+                const currentTxProgress = Math.max(0, currentTransactions - currentLevelThreshold.minTransactions);
+                const currentTurnoverProgress = Math.max(0, currentTurnover - currentLevelThreshold.monthlyTurnover);
+
+                const txWeight = 0.5; // Weight transactions contribution
+                const turnoverWeight = 0.5; // Weight turnover contribution
+
+                let progress = 0;
+                if (transactionsNeeded > 0) {
+                    progress += (currentTxProgress / transactionsNeeded) * txWeight * 100;
+                } else {
+                    progress += txWeight * 100; // If no tx needed for next level
+                }
+                
+                if (turnoverNeeded > 0) {
+                    progress += (currentTurnoverProgress / turnoverNeeded) * turnoverWeight * 100;
+                } else {
+                    progress += turnoverWeight * 100; // If no turnover needed for next level
+                }
+                
+                state.levelProgress = Math.min(100, Math.round(progress));
+            } else {
+                nextLevelInfo.textContent = `Siz Paynet Afsonasisiz!`;
+                state.levelProgress = 100; // Max level attained
+            }
+
+            levelProgressPercentEl.textContent = `${state.levelProgress}%`;
+            const circumference = 283;
+            progressRing.style.strokeDashoffset = circumference - (state.levelProgress / 100) * circumference;
+
+            userLevelBadge.textContent = state.levelThresholds[state.currentLevel].name;
+            currentLevelBadge.textContent = state.levelThresholds[state.currentLevel].name;
+        }
+
+        function checkChallengeCompletion() {
+            let newlyCompleted = false;
+            let currentTransactionCount = state.transactions.length;
+            let distinctCategories = new Set(state.transactions.map(t => t.category)).size;
+            let currentMonthlyTurnover = calculateMonthlyTurnover();
+            // For purposes of this hackathon, "referredFriends" will be manually triggered.
+            let referredFriendsCount = 0; // Placeholder
+
+            state.tasks.forEach(task => {
+                if (task.completed) return;
+
+                let isTaskComplete = false;
+                if (task.conditions.minTransactions) {
+                    isTaskComplete = currentTransactionCount >= task.conditions.minTransactions;
+                } else if (task.conditions.specificCategory) {
+                    isTaskComplete = state.transactions.some(t => t.category === task.conditions.specificCategory);
+                } else if (task.conditions.referredFriends) {
+                    isTaskComplete = referredFriendsCount >= task.conditions.referredFriends; // Manually update referredFriendsCount for testing
+                } else if (task.conditions.monthlyTurnover) {
+                    isTaskComplete = currentMonthlyTurnover >= task.conditions.monthlyTurnover;
+                } else if (task.conditions.distinctCategories) {
+                    isTaskComplete = distinctCategories >= task.conditions.distinctCategories;
+                }
+
+                if (isTaskComplete) {
+                    task.completed = true;
+                    state.paynetCoins += task.rewardCoins;
+                    state.totalCashbackEarned += task.rewardCoins; // For simplicity, coins are also cashback to display
+                    newlyCompleted = true;
+                    showToast('success', 'Chellenj Bajarildi! 🎉', `+${task.rewardCoins} Paynet Coin mukofoti olindi.`);
+                }
+            });
+
+            if (state.tasks.every(task => task.completed)) {
+                setTimeout(() => showRewardScreen(), 1500);
+            } else if (newlyCompleted) {
+                updateChallengeUI();
+                updateDashboardUI();
+            }
+        }
+
+        function updateChallengeUI() {
+            const totalCount = state.tasks.length;
+            let completedCount = 0;
+
+            state.tasks.forEach(task => { // Iterate through tasks to update UI for each
+                const taskElement = document.querySelector(`.challenge-task[data-task-id="${task.id}"]`);
+                if (!taskElement) return;
+
+                const marker = taskElement.querySelector(`.task-marker`);
+                const card = taskElement.querySelector(`.task-card`);
+                const statusIndicator = taskElement.querySelector('.status-indicator');
+                const statusText = taskElement.querySelector('.status-text');
+
+                // Reset classes and content
+                marker.className = `task-marker`;
+                card.className = `section-card task-card`;
+                statusIndicator.className = `status-indicator`;
+                statusText.className = `status-text`;
+                marker.innerHTML = '';
+
+                if (task.completed) {
+                    marker.classList.add('completed');
+                    card.classList.add('completed');
+                    statusIndicator.classList.add('completed');
+                    statusText.classList.add('completed');
+                    statusText.textContent = 'Bajarildi ✓';
+                    marker.innerHTML = '<svg width="14" height="14" fill="none" stroke="white" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                    completedCount++;
+                } else if (task.id === completedCount) { // Current Active Task
+                    marker.classList.add('current');
+                    card.classList.add('current');
+                    statusIndicator.classList.add('current');
+                    statusText.classList.add('current');
+                    statusText.textContent = 'Bajarilmoqda...';
+                    marker.innerHTML = '<svg width="14" height="14" fill="none" stroke="var(--accent-2)" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/></svg>';
+                } else { // Locked Tasks
+                    marker.classList.add('locked');
+                    card.classList.add('locked');
+                    statusIndicator.classList.add('locked');
+                    statusText.classList.add('locked');
+                    statusText.textContent = 'Qulflangan';
+                    marker.innerHTML = '<svg width="14" height="14" fill="none" stroke="var(--text-muted)" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+                }
+            });
+
+            // Update main progress circle and status
+            const percent = Math.round((completedCount / totalCount) * 100);
+            const circumference = 283;
+            const offset = circumference - (percent / 100) * circumference;
+
+            document.getElementById('progressPercent').textContent = `${percent}%`;
+            document.getElementById('progressRing').style.strokeDashoffset = offset;
+            document.getElementById('completedTasks').textContent = `${completedCount}/${totalCount}`;
+            document.getElementById('earnedCashback').textContent = `${formatNumber(state.totalCashbackEarned)} UZS`;
+            timelineProgress.style.height = `${(completedCount / totalCount) * 100}%`;
+        }
+
+
+        function showRewardScreen() {
+            totalCashbackRewardScreen.textContent = formatNumber(state.totalCashbackEarned);
+            showScreen('rewardScreen');
+            createConfetti();
+        }
+
+        // --- Analytics UI Update ---
+        function updateAnalyticsUI() {
+            analyticsTotalTransactionsDisplay.textContent = state.transactions.length;
+            totalDashboardTransactions.textContent = state.transactions.length; // Also update dashboard summary
+
+            // Calculate daily transaction counts
+            const dailyCounts = {};
+            const today = new Date();
+            for (let i = 0; i < 7; i++) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - i);
+                const shortDate = date.toLocaleDateString('en-US', { day: 'numeric', month: 'numeric' });
+                dailyCounts[shortDate] = 0;
+            }
+
+            state.transactions.forEach(tx => {
+                const txDate = new Date(tx.date);
+                const shortTxDate = txDate.toLocaleDateString('en-US', { day: 'numeric', month: 'numeric' });
+                if (dailyCounts[shortTxDate] !== undefined) {
+                    dailyCounts[shortTxDate]++;
+                }
+            });
+
+            const chartBars = chartArea.querySelectorAll('.chart-bar');
+            let maxCount = 0;
+            const counts = Object.values(dailyCounts);
+            if (counts.length > 0) {
+                maxCount = Math.max(...counts);
+                analyticsAvgDailyPaymentsDisplay.textContent = (counts.reduce((a, b) => a + b, 0) / counts.length).toFixed(1);
+            } else {
+                analyticsAvgDailyPaymentsDisplay.textContent = '0';
+            }
+
+
+            Array.from(chartBars).reverse().forEach((bar, index) => { // Reverse to map from latest to earliest day visually
+                const day = new Date(today);
+                day.setDate(today.getDate() - index);
+                const shortDate = day.toLocaleDateString('en-US', { day: 'numeric', month: 'numeric' });
+                const count = dailyCounts[shortDate] || 0;
+                
+                const height = maxCount > 0 ? (count / maxCount) * 100 : 0;
+                bar.style.height = `${height}%`;
+                bar.dataset.value = `${count} ta`;
+            });
+            
+            // Heatmap generation (example for last 28 days)
+            let heatmapHtml = '';
+            for (let i = 0; i < 28; i++) {
+                const randomLevel = Math.floor(Math.random() * 5); // 0-4
+                heatmapHtml += `<div class="heatmap-cell level-${randomLevel}"></div>`;
+            }
+            heatmapGrid.innerHTML = heatmapHtml;
+        }
+
+        // --- Dashboard UI Update ---
+        function updateDashboardUI() {
+            animateNumber(balanceValue, state.balance);
+            animateNumber(totalPaynetCoinsDisplay, state.paynetCoins);
+            animateNumber(totalPaynetCoinsRedeem, state.paynetCoins); // Update on rewards screen too
+            updateLevel(); // Ensure level is always up-to-date
+        }
+
+        // --- Central Update Function ---
+        function updateAllUI() {
+            updateDashboardUI();
+            updateChallengeUI();
+            renderTransactions();
+            updateAnalyticsUI();
+        }
+
+        // --- Initial Load ---
+        document.addEventListener('DOMContentLoaded', function() {
+            updateAllUI(); // Call the central update function
+            showScreen('authScreen'); // Start with auth screen
+        });
+    </script>
+</body>
+</html>
